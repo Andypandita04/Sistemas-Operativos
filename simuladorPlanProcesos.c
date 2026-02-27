@@ -16,6 +16,61 @@ typedef struct {
     int response_time;          // primer instante en que el proceso recibe CPU − arrival
 } Process;
 
+// Funcion para mover el puntero a la siguiente línea de proceso
+Process lecturaProceso(Process **procesos) {
+    // Mover el puntero a la siguiente posición
+    (*procesos)++;
+    // Retornar el proceso en la nueva posición
+    return **procesos;
+}
+
+// Función para regresar  el proceso que llega en el tiempo actual
+Process nuevoProceso(Process *procesos,  int current_time) {
+    Process nuevo = { .id = -1 }; // ID -1 indica que no hay nuevo proceso
+    // Guardar el tiempo de llegada del proceso del puntero
+    int arrival = procesos->arrival;
+    
+    if (arrival == current_time) {
+        // El proceso llega exactamente en el tiempo actual
+        return *procesos;
+    } else if (arrival < current_time) {
+        // El proceso ya llegó antes y no se ha procesaso
+        fprintf(stderr, "ERROR: El proceso debio llegar desde hace rato  y no se ha procesado (arrival=%d < current_time=%d)\n ", 
+                arrival, current_time);
+        return nuevo; // Retornar el proceso actual, aunque ya haya llegado
+    } else {
+        // arrival > current_time: el proceso aún no ha llegado
+        return nuevo;
+    }
+}
+
+// Dado un proceso y el tiempo actual, 
+// actualizar su estado (remaining, start_time, finish_time, turnaround, waiting_time, response_time)
+// Regresa 1 si el proceso terminó, 0 si no ha terminado aún
+int actualizarProceso(Process *proceso, int current_time) {
+    if (proceso->start_time == -1) {
+        proceso->start_time = current_time; // Establecer el tiempo de inicio si es la primera vez que se ejecuta
+    }
+    proceso->remaining--; // Decrementar el tiempo restante
+    if (proceso->remaining == 0) {
+        proceso->finish_time = current_time; // Establecer el tiempo de finalización
+        proceso->turnaround = proceso->finish_time - proceso->arrival; // Calcular turnaround
+        proceso->waiting_time = proceso->turnaround - proceso->burst; // Calcular waiting time
+        proceso->response_time = proceso->start_time - proceso->arrival; // Calcular response time
+        return 1; // Indicar que el proceso terminó
+    }
+    return 0; // El proceso no terminó aún
+}
+
+// Función para extraer el proceso con menor remaining de la cola
+// Retorna el proceso y lo elimina del array, decrementando count
+Process procesoMenorRemaining(Process *cola, int *count) {
+
+}
+
+
+
+
 int main(void) {
     Process procesos[MAX_PROCESOS];
     int n = 0;
