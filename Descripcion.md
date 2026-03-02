@@ -22,13 +22,19 @@ Pseudocodigo :
       nuevo <- actualizaProceso() // simula un momento de ejecucion 
                                             //en el  procesador 
       if( terminoProceso(procesoActual) ){
-        procesoActual <- siguienteMejorRemaining() // escoger siguiente mejor                                    
-                                                    // remaining
-      }else{
+        procesoActual <- siguienteMejorRemaining() // escoger siguiente mejor remaining
 
+   }else { // si llega proceso nuevo
+      procesoAux = procesoActual
+      procesoActual = mejorRemaining(procesoNuevo, procesoActual)
+
+      if(procesoNuev0==procesoActual){
+        insertarEnEspera(procesoAux)
+      }else{
+        insertarEnEspera(procesoNuevo)
       }
    }
- }WHILE()
+ }WHILE( procesos[]!= /vacio || espera!=[] )
     
     
 

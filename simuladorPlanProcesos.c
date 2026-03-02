@@ -65,7 +65,33 @@ int actualizarProceso(Process *proceso, int current_time) {
 // Función para extraer el proceso con menor remaining de la cola
 // Retorna el proceso y lo elimina del array, decrementando count
 Process procesoMenorRemaining(Process *cola, int *count) {
-
+    Process vacio = { .id = -1 };
+    
+    // Si la cola está vacía, retornar proceso vacío
+    if (*count == 0) {
+        return vacio;
+    }
+    
+    // Buscar el índice del proceso con menor remaining
+    int indice_minimo = 0;
+    for (int i = 0; i < *count; i++) {
+        if (cola[i].remaining < cola[indice_minimo].remaining) {
+            indice_minimo = i;
+        }
+    }
+    
+    // Guardar el proceso a retornar
+    Process proceso_extraido = cola[indice_minimo];
+    
+    // Eliminar el proceso del array (mover elementos hacia la izquierda)
+    for (int i = indice_minimo; i < *count - 1; i++) {
+        cola[i] = cola[i + 1];
+    }
+    
+    // Decrementar el contador
+    (*count)--;
+    
+    return proceso_extraido;
 }
 
 
